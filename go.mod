@@ -1,4 +1,4 @@
-module github.com
+module github.com/mariojt94
 
 go 1.27.4
 

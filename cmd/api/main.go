@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/internal/handler"
+	"github.com/mariojt94/internal/handler"
 )
 
 func main() {
