@@ -6,6 +6,9 @@ import (
 	"os"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/jackc/pgx/v5/stdlib"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
 )
 
 func ConnectDb(ctx context.Context) (*pgxpool.Pool, error) {
@@ -26,4 +29,10 @@ func ConnectDb(ctx context.Context) (*pgxpool.Pool, error) {
 	}
 
 	return pool, nil
+}
+
+func NewGorm(pool *pgxpool.Pool) (*gorm.DB, error) {
+	sqlDb := stdlib.OpenDBFromPool(pool)
+
+	return gorm.Open(postgres.New(postgres.Config{Conn: sqlDb}), &gorm.Config{})
 }
